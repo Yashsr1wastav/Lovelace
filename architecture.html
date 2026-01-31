@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain AML Detection System - Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            min-height: 100vh;
+            color: #E2E8F0;
+            padding: 40px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #00D4FF 0%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #94A3B8;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .architecture {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .layer {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid #334155;
+        }
+        
+        .layer-title {
+            font-size: 1.3rem;
+            color: #00D4FF;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .layer-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #00D4FF 0%, #7C3AED 100%);
+            border-radius: 2px;
+        }
+        
+        .components {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .component {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            border-radius: 16px;
+            padding: 20px;
+            min-width: 200px;
+            max-width: 280px;
+            border: 1px solid #475569;
+            transition: all 0.3s ease;
+        }
+        
+        .component:hover {
+            transform: translateY(-5px);
+            border-color: #00D4FF;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .component-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .component-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #F1F5F9;
+            margin-bottom: 8px;
+        }
+        
+        .component-desc {
+            font-size: 0.85rem;
+            color: #94A3B8;
+            line-height: 1.5;
+        }
+        
+        .component-file {
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #7C3AED;
+            font-family: monospace;
+            background: rgba(124, 58, 237, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        .flow-arrows {
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+        
+        .arrow {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7C3AED;
+            font-size: 1.5rem;
+        }
+        
+        .data-flow {
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .flow-title {
+            font-size: 1rem;
+            color: #F59E0B;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .flow-steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .flow-step {
+            background: #1E293B;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border: 1px solid #475569;
+        }
+        
+        .flow-arrow {
+            color: #00D4FF;
+            font-size: 1.2rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .tech-badge {
+            background: rgba(124, 58, 237, 0.2);
+            color: #A78BFA;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+        
+        .legend {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 12px;
+        }
+        
+        .legend-title {
+            font-size: 1rem;
+            color: #94A3B8;
+            margin-bottom: 15px;
+        }
+        
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        
+        .svg-diagram {
+            width: 100%;
+            margin: 30px 0;
+        }
+        
+        svg {
+            width: 100%;
+            height: auto;
+        }
+        
+        .node-rect {
+            rx: 10;
+            ry: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Blockchain AML Detection System</h1>
+        <p class="subtitle">Architecture Overview - Smurfing & Layering Detection with Graph Neural Networks</p>
+        
+        <!-- SVG Architecture Diagram -->
+        <div class="svg-diagram">
+            <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background -->
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00D4FF;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#1E293B;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#334155;stop-opacity:1" />
+                    </linearGradient>
+                    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.3"/>
+                    </filter>
+                </defs>
+                
+                <!-- Data Layer -->
+                <g transform="translate(50, 50)">
+                    <rect x="0" y="0" width="1100" height="120" fill="#1E293B" stroke="#334155" stroke-width="2" rx="15" filter="url(#shadow)"/>
+                    <text x="20" y="35" fill="#00D4FF" font-size="18" font-weight="bold">📁 DATA LAYER</text>
+                    
+                    <!-- CSV Files -->
+                    <rect x="30" y="50" width="150" height="55" fill="#0F172A" stroke="#475569" rx="8"/>
+                    <text x="55" y="75" fill="#F1F5F9" font-size="12">wallets_classes.csv</text>
+                    <text x="55" y="92" fill="#94A3B8" font-size="10">822K wallet labels</text>
+                    
+                    <rect x="200" y="50" width="150" height="55" fill="#0F172A" stroke="#475569" rx="8"/>
+                    <text x="220" y="75" fill="#F1F5F9" font-size="12">wallets_features.csv</text>
+                    <text x="225" y="92" fill="#94A3B8" font-size="10">56 wallet features</text>
+                    
+                    <rect x="370" y="50" width="150" height="55" fill="#0F172A" stroke="#475569" rx="8"/>
+                    <text x="400" y="75" fill="#F1F5F9" font-size="12">txs_classes.csv</text>
+                    <text x="395" y="92" fill="#94A3B8" font-size="10">203K tx labels</text>
+                    
+                    <rect x="540" y="50" width="150" height="55" fill="#0F172A" stroke="#475569" rx="8"/>
+                    <text x="560" y="75" fill="#F1F5F9" font-size="12">txs_features.csv</text>
+                    <text x="560" y="92" fill="#94A3B8" font-size="10">166 tx features</text>
+                    
+                    <rect x="710" y="50" width="150" height="55" fill="#0F172A" stroke="#475569" rx="8"/>
+                    <text x="735" y="75" fill="#F1F5F9" font-size="12">txs_edgelist.csv</text>
+                    <text x="735" y="92" fill="#94A3B8" font-size="10">234K tx edges</text>
+                </g>
+                
+                <!-- Arrow -->
+                <path d="M 600 180 L 600 210" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#00D4FF"/>
+                    </marker>
+                </defs>
+                
+                <!-- Processing Layer -->
+                <g transform="translate(50, 220)">
+                    <rect x="0" y="0" width="1100" height="140" fill="#1E293B" stroke="#334155" stroke-width="2" rx="15" filter="url(#shadow)"/>
+                    <text x="20" y="35" fill="#00D4FF" font-size="18" font-weight="bold">⚙️ PROCESSING LAYER</text>
+                    
+                    <!-- data_utils.py -->
+                    <rect x="30" y="50" width="250" height="75" fill="url(#grad2)" stroke="#7C3AED" stroke-width="2" rx="10"/>
+                    <text x="50" y="75" fill="#F1F5F9" font-size="14" font-weight="bold">data_utils.py</text>
+                    <text x="50" y="95" fill="#94A3B8" font-size="11">• BlockchainDataLoader</text>
+                    <text x="50" y="112" fill="#94A3B8" font-size="11">• GraphData preprocessing</text>
+                    
+                    <!-- smurfing_detector.py -->
+                    <rect x="310" y="50" width="250" height="75" fill="url(#grad2)" stroke="#EF4444" stroke-width="2" rx="10"/>
+                    <text x="330" y="75" fill="#F1F5F9" font-size="14" font-weight="bold">smurfing_detector.py</text>
+                    <text x="330" y="95" fill="#94A3B8" font-size="11">• SmurfingDetector class</text>
+                    <text x="330" y="112" fill="#94A3B8" font-size="11">• Pattern detection algorithms</text>
+                    
+                    <!-- model.py -->
+                    <rect x="590" y="50" width="250" height="75" fill="url(#grad2)" stroke="#10B981" stroke-width="2" rx="10"/>
+                    <text x="610" y="75" fill="#F1F5F9" font-size="14" font-weight="bold">model.py</text>
+                    <text x="610" y="95" fill="#94A3B8" font-size="11">• GCN, GAT, GraphSAGE</text>
+                    <text x="610" y="112" fill="#94A3B8" font-size="11">• AMLDetectionGNN</text>
+                </g>
+                
+                <!-- Arrow -->
+                <path d="M 600 370 L 600 400" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+                
+                <!-- Detection Layer -->
+                <g transform="translate(50, 410)">
+                    <rect x="0" y="0" width="1100" height="160" fill="#1E293B" stroke="#334155" stroke-width="2" rx="15" filter="url(#shadow)"/>
+                    <text x="20" y="35" fill="#00D4FF" font-size="18" font-weight="bold">🔍 DETECTION LAYER</text>
+                    
+                    <!-- Detection Types -->
+                    <rect x="30" y="55" width="140" height="90" fill="#0F172A" stroke="#F59E0B" rx="8"/>
+                    <text x="55" y="80" fill="#F59E0B" font-size="12" font-weight="bold">Fan-Out</text>
+                    <text x="42" y="100" fill="#94A3B8" font-size="10">1 → Many</text>
+                    <text x="42" y="115" fill="#94A3B8" font-size="10">Split detection</text>
+                    <text x="42" y="130" fill="#94A3B8" font-size="10">Amount similarity</text>
+                    
+                    <rect x="190" y="55" width="140" height="90" fill="#0F172A" stroke="#F59E0B" rx="8"/>
+                    <text x="220" y="80" fill="#F59E0B" font-size="12" font-weight="bold">Fan-In</text>
+                    <text x="205" y="100" fill="#94A3B8" font-size="10">Many → 1</text>
+                    <text x="205" y="115" fill="#94A3B8" font-size="10">Collection phase</text>
+                    <text x="205" y="130" fill="#94A3B8" font-size="10">Temporal cluster</text>
+                    
+                    <rect x="350" y="55" width="140" height="90" fill="#0F172A" stroke="#EF4444" rx="8"/>
+                    <text x="365" y="80" fill="#EF4444" font-size="12" font-weight="bold">Peeling Chain</text>
+                    <text x="365" y="100" fill="#94A3B8" font-size="10">Sequential hops</text>
+                    <text x="365" y="115" fill="#94A3B8" font-size="10">Small peel-offs</text>
+                    <text x="365" y="130" fill="#94A3B8" font-size="10">Chain tracing</text>
+                    
+                    <rect x="510" y="55" width="140" height="90" fill="#0F172A" stroke="#EF4444" rx="8"/>
+                    <text x="535" y="80" fill="#EF4444" font-size="12" font-weight="bold">Cyclic Flow</text>
+                    <text x="525" y="100" fill="#94A3B8" font-size="10">Closed loops</text>
+                    <text x="525" y="115" fill="#94A3B8" font-size="10">Return to origin</text>
+                    <text x="525" y="130" fill="#94A3B8" font-size="10">Cycle detection</text>
+                    
+                    <rect x="670" y="55" width="140" height="90" fill="#0F172A" stroke="#7C3AED" rx="8"/>
+                    <text x="700" y="80" fill="#7C3AED" font-size="12" font-weight="bold">Layering</text>
+                    <text x="685" y="100" fill="#94A3B8" font-size="10">Fan-out → Fan-in</text>
+                    <text x="685" y="115" fill="#94A3B8" font-size="10">Multi-hop paths</text>
+                    <text x="685" y="130" fill="#94A3B8" font-size="10">Full pattern</text>
+                    
+                    <!-- GNN Box -->
+                    <rect x="830" y="55" width="240" height="90" fill="#0F172A" stroke="#10B981" stroke-width="2" rx="8"/>
+                    <text x="890" y="80" fill="#10B981" font-size="14" font-weight="bold">🧠 GNN Models</text>
+                    <text x="850" y="100" fill="#94A3B8" font-size="10">• Node Classification</text>
+                    <text x="850" y="115" fill="#94A3B8" font-size="10">• Illicit/Licit Prediction</text>
+                    <text x="850" y="130" fill="#94A3B8" font-size="10">• Suspicion Scoring</text>
+                </g>
+                
+                <!-- Arrow -->
+                <path d="M 600 580 L 600 610" stroke="url(#grad1)" stroke-width="3" marker-end="url(#arrowhead)"/>
+                
+                <!-- Presentation Layer -->
+                <g transform="translate(50, 620)">
+                    <rect x="0" y="0" width="1100" height="130" fill="#1E293B" stroke="#334155" stroke-width="2" rx="15" filter="url(#shadow)"/>
+                    <text x="20" y="35" fill="#00D4FF" font-size="18" font-weight="bold">📊 PRESENTATION LAYER (app.py - Streamlit)</text>
+                    
+                    <!-- Dashboard Components -->
+                    <rect x="30" y="55" width="130" height="55" fill="#0F172A" stroke="#00D4FF" rx="6"/>
+                    <text x="45" y="80" fill="#00D4FF" font-size="11">📊 Data Overview</text>
+                    <text x="45" y="95" fill="#94A3B8" font-size="9">Statistics & Loading</text>
+                    
+                    <rect x="175" y="55" width="130" height="55" fill="#0F172A" stroke="#EF4444" rx="6"/>
+                    <text x="185" y="80" fill="#EF4444" font-size="11">🕵️ Smurfing</text>
+                    <text x="185" y="95" fill="#94A3B8" font-size="9">Pattern Detection</text>
+                    
+                    <rect x="320" y="55" width="130" height="55" fill="#0F172A" stroke="#F59E0B" rx="6"/>
+                    <text x="335" y="80" fill="#F59E0B" font-size="11">📋 Wallet Scores</text>
+                    <text x="335" y="95" fill="#94A3B8" font-size="9">Risk Assessment</text>
+                    
+                    <rect x="465" y="55" width="130" height="55" fill="#0F172A" stroke="#10B981" rx="6"/>
+                    <text x="480" y="80" fill="#10B981" font-size="11">🧠 GNN Training</text>
+                    <text x="480" y="95" fill="#94A3B8" font-size="9">Model Training</text>
+                    
+                    <rect x="610" y="55" width="130" height="55" fill="#0F172A" stroke="#7C3AED" rx="6"/>
+                    <text x="630" y="80" fill="#7C3AED" font-size="11">📈 Evaluation</text>
+                    <text x="625" y="95" fill="#94A3B8" font-size="9">Metrics & ROC</text>
+                    
+                    <rect x="755" y="55" width="130" height="55" fill="#0F172A" stroke="#EC4899" rx="6"/>
+                    <text x="765" y="80" fill="#EC4899" font-size="11">📄 Compliance</text>
+                    <text x="765" y="95" fill="#94A3B8" font-size="9">SAR Reports</text>
+                    
+                    <rect x="900" y="55" width="130" height="55" fill="#0F172A" stroke="#06B6D4" rx="6"/>
+                    <text x="920" y="80" fill="#06B6D4" font-size="11">🕸️ Network</text>
+                    <text x="915" y="95" fill="#94A3B8" font-size="9">Visualization</text>
+                </g>
+            </svg>
+        </div>
+        
+        <!-- Data Flow -->
+        <div class="data-flow">
+            <div class="flow-title">🔄 Data Processing Pipeline</div>
+            <div class="flow-steps">
+                <div class="flow-step">📁 CSV Files</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">⚙️ DataLoader</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">🔗 Graph Construction</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">🕵️ Pattern Detection</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">🧠 GNN Training</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">📊 Predictions</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">📄 Reports</div>
+            </div>
+        </div>
+        
+        <!-- Detailed Component Descriptions -->
+        <div class="architecture">
+            <div class="layer">
+                <div class="layer-title">Core Modules</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-icon">📊</div>
+                        <div class="component-name">BlockchainDataLoader</div>
+                        <div class="component-desc">Unified loader for wallet and transaction data. Handles CSV parsing, sampling, feature extraction, and graph construction with sparse matrix support.</div>
+                        <div class="component-file">data_utils.py</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">🕵️</div>
+                        <div class="component-name">SmurfingDetector</div>
+                        <div class="component-desc">Detects money laundering patterns including fan-out, fan-in, peeling chains, cyclic flows, and multi-layer laundering schemes.</div>
+                        <div class="component-file">smurfing_detector.py</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">🧠</div>
+                        <div class="component-name">GNN Models</div>
+                        <div class="component-desc">Graph Neural Network implementations: GCN, GAT with attention, GraphSAGE, and specialized AMLDetectionGNN for classification.</div>
+                        <div class="component-file">model.py</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">📈</div>
+                        <div class="component-name">Trainer</div>
+                        <div class="component-desc">Training pipeline with early stopping, learning rate scheduling, class weighting, and comprehensive evaluation metrics.</div>
+                        <div class="component-file">model.py</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="layer">
+                <div class="layer-title">Detection Algorithms</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-icon">📤</div>
+                        <div class="component-name">Fan-Out Detection</div>
+                        <div class="component-desc">Identifies wallets sending to multiple destinations with similar amounts in short time windows - initial splitting phase.</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">📥</div>
+                        <div class="component-name">Fan-In Detection</div>
+                        <div class="component-desc">Detects collection wallets receiving from many sources - consolidation phase of money laundering.</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">🔗</div>
+                        <div class="component-name">Peeling Chain</div>
+                        <div class="component-desc">Traces sequential transactions where small amounts are "peeled off" at each hop to obscure the trail.</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">♻️</div>
+                        <div class="component-name">Cyclic Flow</div>
+                        <div class="component-desc">Identifies circular transaction patterns where funds return to origin through intermediaries.</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">📊</div>
+                        <div class="component-name">Layering Detection</div>
+                        <div class="component-desc">Full pattern detection: Fan-out → Multiple hops → Fan-in. Complete money laundering scheme identification.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="layer">
+                <div class="layer-title">GNN Architectures</div>
+                <div class="components">
+                    <div class="component">
+                        <div class="component-icon">🔵</div>
+                        <div class="component-name">GCN</div>
+                        <div class="component-desc">Graph Convolutional Network with symmetric normalization. Aggregates neighbor features through spectral convolutions.</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">🟣</div>
+                        <div class="component-name">GAT</div>
+                        <div class="component-desc">Graph Attention Network with multi-head attention. Learns importance weights for different neighbors.</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">🟢</div>
+                        <div class="component-name">GraphSAGE</div>
+                        <div class="component-desc">Sampling and aggregation approach. Combines self and neighbor features with mean aggregation.</div>
+                    </div>
+                    
+                    <div class="component">
+                        <div class="component-icon">🔴</div>
+                        <div class="component-name">AMLDetectionGNN</div>
+                        <div class="component-desc">Specialized model combining GCN + GAT with skip connections. Optimized for AML classification.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tech Stack -->
+        <div class="tech-stack">
+            <div class="tech-badge">🐍 Python 3.12</div>
+            <div class="tech-badge">🔥 PyTorch</div>
+            <div class="tech-badge">📊 Streamlit</div>
+            <div class="tech-badge">📈 Plotly</div>
+            <div class="tech-badge">🕸️ NetworkX</div>
+            <div class="tech-badge">🔢 NumPy</div>
+            <div class="tech-badge">🐼 Pandas</div>
+            <div class="tech-badge">📐 SciPy</div>
+            <div class="tech-badge">🤖 Scikit-learn</div>
+        </div>
+        
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-title">Color Legend</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #00D4FF;"></div>
+                    <span>Primary / Data Flow</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #7C3AED;"></div>
+                    <span>Processing / Models</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #EF4444;"></div>
+                    <span>High Risk / Illicit</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #F59E0B;"></div>
+                    <span>Medium Risk / Warning</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #10B981;"></div>
+                    <span>Low Risk / Licit</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

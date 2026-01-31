@@ -1,0 +1,25 @@
+# CryptoGuard Backend - Requirements
+# Flask API Server with PyTorch GNN Models
+
+# Web Framework
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Machine Learning
+torch>=2.0.0
+scikit-learn>=1.3.0
+
+# Graph Processing
+networkx>=3.1
+
+# Visualization (optional)
+plotly>=5.15.0
+pyvis>=0.3.2
+
+# Utilities
+python-dateutil>=2.8.0

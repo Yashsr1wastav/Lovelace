@@ -1,0 +1,716 @@
+{
+    "edges": [
+        {
+            "from": "0xIllicitHub000000000000000000000000000000",
+            "label": "$50000.00",
+            "to": "0xSuspect01111111111111111111111111111111",
+            "transactions": 1,
+            "value": 50000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xIllicitHub000000000000000000000000000000",
+            "label": "$45000.00",
+            "to": "0xSuspect02222222222222222222222222222222",
+            "transactions": 1,
+            "value": 45000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xIllicitHub000000000000000000000000000000",
+            "label": "$38000.00",
+            "to": "0xSuspect03333333333333333333333333333333",
+            "transactions": 1,
+            "value": 38000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect01111111111111111111111111111111",
+            "label": "$47500.00",
+            "to": "0xPeeler1A4444444444444444444444444444444",
+            "transactions": 1,
+            "value": 47500.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$3000.00",
+            "to": "0xSmurf2A7777777777777777777777777777777",
+            "transactions": 1,
+            "value": 3000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$2800.00",
+            "to": "0xSmurf2B8888888888888888888888888888888",
+            "transactions": 1,
+            "value": 2800.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$3200.00",
+            "to": "0xSmurf2C9999999999999999999999999999999",
+            "transactions": 1,
+            "value": 3200.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$2900.00",
+            "to": "0xSmurf2Dbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "transactions": 1,
+            "value": 2900.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$3100.00",
+            "to": "0xSmurf2Ecccccccccccccccccccccccccccccccc",
+            "transactions": 1,
+            "value": 3100.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$2700.00",
+            "to": "0xSmurf2Fdddddddddddddddddddddddddddddddd",
+            "transactions": 1,
+            "value": 2700.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$3300.00",
+            "to": "0xSmurf2Geeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "transactions": 1,
+            "value": 3300.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$2850.00",
+            "to": "0xSmurf2Hffffffffffffffffffffffffffffffff",
+            "transactions": 1,
+            "value": 2850.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$3050.00",
+            "to": "0xSmurf2Igggggggggggggggggggggggggggggggg",
+            "transactions": 1,
+            "value": 3050.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$2950.00",
+            "to": "0xSmurf2Jhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+            "transactions": 1,
+            "value": 2950.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$3150.00",
+            "to": "0xSmurf2Kiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+            "transactions": 1,
+            "value": 3150.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$2750.00",
+            "to": "0xSmurf2Ljjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+            "transactions": 1,
+            "value": 2750.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$3250.00",
+            "to": "0xSmurf2Mkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+            "transactions": 1,
+            "value": 3250.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$2900.00",
+            "to": "0xSmurf2Nllllllllllllllllllllllllllllllll",
+            "transactions": 1,
+            "value": 2900.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect02222222222222222222222222222222",
+            "label": "$3100.00",
+            "to": "0xSmurf2Ommmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+            "transactions": 1,
+            "value": 3100.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSuspect03333333333333333333333333333333",
+            "label": "$38000.00",
+            "to": "0xPrivacy3Annnnnnnnnnnnnnnnnnnnnnnnnnnn",
+            "transactions": 1,
+            "value": 38000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xPeeler1A4444444444444444444444444444444",
+            "label": "$45000.00",
+            "to": "0xPeeler1B5555555555555555555555555555555",
+            "transactions": 1,
+            "value": 45000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xPeeler1B5555555555555555555555555555555",
+            "label": "$42500.00",
+            "to": "0xPeeler1C6666666666666666666666666666666",
+            "transactions": 1,
+            "value": 42500.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xPeeler1C6666666666666666666666666666666",
+            "label": "$40000.00",
+            "to": "0xClean01aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transactions": 1,
+            "value": 40000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSmurf2A7777777777777777777777777777777",
+            "label": "$2900.00",
+            "to": "0xClean03rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "transactions": 1,
+            "value": 2900.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSmurf2B8888888888888888888888888888888",
+            "label": "$2700.00",
+            "to": "0xClean03rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "transactions": 1,
+            "value": 2700.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSmurf2C9999999999999999999999999999999",
+            "label": "$3100.00",
+            "to": "0xClean03rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "transactions": 1,
+            "value": 3100.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSmurf2Dbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "label": "$2800.00",
+            "to": "0xClean03rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "transactions": 1,
+            "value": 2800.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSmurf2Ecccccccccccccccccccccccccccccccc",
+            "label": "$3000.00",
+            "to": "0xClean03rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "transactions": 1,
+            "value": 3000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSmurf2Fdddddddddddddddddddddddddddddddd",
+            "label": "$2600.00",
+            "to": "0xClean03rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "transactions": 1,
+            "value": 2600.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSmurf2Geeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "label": "$3200.00",
+            "to": "0xClean03rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "transactions": 1,
+            "value": 3200.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xSmurf2Hffffffffffffffffffffffffffffffff",
+            "label": "$2750.00",
+            "to": "0xClean03rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "transactions": 1,
+            "value": 2750.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xPrivacy3Annnnnnnnnnnnnnnnnnnnnnnnnnnn",
+            "label": "$36000.00",
+            "to": "0xPrivacy3Boooooooooooooooooooooooooooo",
+            "transactions": 1,
+            "value": 36000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xPrivacy3Boooooooooooooooooooooooooooo",
+            "label": "$34000.00",
+            "to": "0xPrivacy3Cpppppppppppppppppppppppppppp",
+            "transactions": 1,
+            "value": 34000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xPrivacy3Cpppppppppppppppppppppppppppp",
+            "label": "$32000.00",
+            "to": "0xClean02qqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+            "transactions": 1,
+            "value": 32000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xLegit01ssssssssssssssssssssssssssssssss",
+            "label": "$500.00",
+            "to": "0xLegit02tttttttttttttttttttttttttttttttt",
+            "transactions": 1,
+            "value": 500.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xLegit02tttttttttttttttttttttttttttttttt",
+            "label": "$490.00",
+            "to": "0xLegit03uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+            "transactions": 1,
+            "value": 490.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xLegit04vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+            "label": "$1200.00",
+            "to": "0xLegit05wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+            "transactions": 1,
+            "value": 1200.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xLegit05wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+            "label": "$1180.00",
+            "to": "0xLegit06xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "transactions": 1,
+            "value": 1180.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xLegit07yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+            "label": "$800.00",
+            "to": "0xLegit08zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+            "transactions": 1,
+            "value": 800.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xMedium01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "label": "$8000.00",
+            "to": "0xMedium02BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "transactions": 1,
+            "value": 8000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xMedium01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "label": "$5000.00",
+            "to": "0xMedium05EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+            "transactions": 1,
+            "value": 5000.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xMedium01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "label": "$5500.00",
+            "to": "0xMedium06FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+            "transactions": 1,
+            "value": 5500.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xMedium01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "label": "$4800.00",
+            "to": "0xMedium07GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+            "transactions": 1,
+            "value": 4800.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xMedium02BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "label": "$7500.00",
+            "to": "0xMedium03CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+            "transactions": 1,
+            "value": 7500.0,
+            "width": 0.5
+        },
+        {
+            "from": "0xMedium03CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+            "label": "$7000.00",
+            "to": "0xMedium04DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+            "transactions": 1,
+            "value": 7000.0,
+            "width": 0.5
+        }
+    ],
+    "graph_statistics": {
+        "high_risk_nodes": 0,
+        "illicit_nodes": 1,
+        "total_edges": 45,
+        "total_nodes": 43
+    },
+    "nodes": [
+        {
+            "color": "#FF0000",
+            "highlighted": false,
+            "id": "0xIllicitHub000000000000000000000000000000",
+            "label": "0xIllici...0000",
+            "size": 11.286878782382708,
+            "suspicion_score": 0.5050578415551439
+        },
+        {
+            "color": "#90EE90",
+            "highlighted": false,
+            "id": "0xSuspect01111111111111111111111111111111",
+            "label": "0xSuspec...1111",
+            "size": 11.651498362658103,
+            "suspicion_score": 0.4540338723044706
+        },
+        {
+            "color": "#FFFF00",
+            "highlighted": false,
+            "id": "0xSuspect02222222222222222222222222222222",
+            "label": "0xSuspec...2222",
+            "size": 11.651498362658103,
+            "suspicion_score": 0.7745913635936692
+        },
+        {
+            "color": "#90EE90",
+            "highlighted": false,
+            "id": "0xSuspect03333333333333333333333333333333",
+            "label": "0xSuspec...3333",
+            "size": 11.651498362658103,
+            "suspicion_score": 0.4540338723044706
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xPeeler1A4444444444444444444444444444444",
+            "label": "0xPeeler...4444",
+            "size": 12.69066272708956,
+            "suspicion_score": 0.15475028613799588
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xPeeler1B5555555555555555555555555555555",
+            "label": "0xPeeler...5555",
+            "size": 13.57391844019412,
+            "suspicion_score": 0.08028023956585863
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xPeeler1C6666666666666666666666666666666",
+            "label": "0xPeeler...6666",
+            "size": 14.324664043291325,
+            "suspicion_score": 0.0056377717128505206
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xClean01aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "label": "0xClean0...aaaa",
+            "size": 14.962840892066941,
+            "suspicion_score": 0.004406275963811593
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2A7777777777777777777777777777777",
+            "label": "0xSmurf2...7777",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15369703588621905
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2B8888888888888888888888888888888",
+            "label": "0xSmurf2...8888",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15369703588621905
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2C9999999999999999999999999999999",
+            "label": "0xSmurf2...9999",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15369703588621905
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Dbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "label": "0xSmurf2...bbbb",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15369703588621905
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Ecccccccccccccccccccccccccccccccc",
+            "label": "0xSmurf2...cccc",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15369703588621905
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Fdddddddddddddddddddddddddddddddd",
+            "label": "0xSmurf2...dddd",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15369703588621905
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Geeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "label": "0xSmurf2...eeee",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15369703588621905
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Hffffffffffffffffffffffffffffffff",
+            "label": "0xSmurf2...ffff",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15369703588621905
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Igggggggggggggggggggggggggggggggg",
+            "label": "0xSmurf2...gggg",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15225685005578932
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Jhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+            "label": "0xSmurf2...hhhh",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15225685005578932
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Kiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+            "label": "0xSmurf2...iiii",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15225685005578932
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Ljjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
+            "label": "0xSmurf2...jjjj",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15225685005578932
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Mkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+            "label": "0xSmurf2...kkkk",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15225685005578932
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Nllllllllllllllllllllllllllllllll",
+            "label": "0xSmurf2...llll",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15225685005578932
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xSmurf2Ommmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+            "label": "0xSmurf2...mmmm",
+            "size": 11.380464378696498,
+            "suspicion_score": 0.15225685005578932
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xPrivacy3Annnnnnnnnnnnnnnnnnnnnnnnnnnn",
+            "label": "0xPrivac...nnnn",
+            "size": 12.69066272708956,
+            "suspicion_score": 0.15475028613799588
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xPrivacy3Boooooooooooooooooooooooooooo",
+            "label": "0xPrivac...oooo",
+            "size": 13.57391844019412,
+            "suspicion_score": 0.08028023956585863
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xPrivacy3Cpppppppppppppppppppppppppppp",
+            "label": "0xPrivac...pppp",
+            "size": 14.324664043291325,
+            "suspicion_score": 0.0056377717128505206
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xClean02qqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+            "label": "0xClean0...qqqq",
+            "size": 14.962840892066941,
+            "suspicion_score": 0.004406275963811593
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xClean03rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "label": "0xClean0...rrrr",
+            "size": 20.67411186471764,
+            "suspicion_score": 0.137833038547402
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xLegit01ssssssssssssssssssssssssssssssss",
+            "label": "0xLegit0...ssss",
+            "size": 11.286878782382708,
+            "suspicion_score": 0.07720069869800104
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xLegit02tttttttttttttttttttttttttttttttt",
+            "label": "0xLegit0...tttt",
+            "size": 12.380737523208893,
+            "suspicion_score": 0.07933204297850141
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xLegit03uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+            "label": "0xLegit0...uuuu",
+            "size": 13.310513134850893,
+            "suspicion_score": 0.07841487930948196
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xLegit04vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+            "label": "0xLegit0...vvvv",
+            "size": 11.286878782382708,
+            "suspicion_score": 0.07720069869800104
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xLegit05wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+            "label": "0xLegit0...wwww",
+            "size": 12.380737523208893,
+            "suspicion_score": 0.07933204297850141
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xLegit06xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "label": "0xLegit0...xxxx",
+            "size": 13.310513134850893,
+            "suspicion_score": 0.07841487930948196
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xLegit07yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+            "label": "0xLegit0...yyyy",
+            "size": 11.286878782382708,
+            "suspicion_score": 0.07720069869800104
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xLegit08zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+            "label": "0xLegit0...zzzz",
+            "size": 12.380737523208893,
+            "suspicion_score": 0.07785701394249676
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xMedium01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "label": "0xMedium...AAAA",
+            "size": 11.286878782382708,
+            "suspicion_score": 0.08148641298371534
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xMedium02BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "label": "0xMedium...BBBB",
+            "size": 11.560343467589254,
+            "suspicion_score": 0.07888626415256283
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xMedium03CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+            "label": "0xMedium...CCCC",
+            "size": 12.613181426119393,
+            "suspicion_score": 0.07951796692768093
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xMedium04DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+            "label": "0xMedium...DDDD",
+            "size": 13.508067113858313,
+            "suspicion_score": 0.07853341169688641
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xMedium05EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+            "label": "0xMedium...EEEE",
+            "size": 11.560343467589254,
+            "suspicion_score": 0.07736477750912497
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xMedium06FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+            "label": "0xMedium...FFFF",
+            "size": 11.560343467589254,
+            "suspicion_score": 0.07736477750912497
+        },
+        {
+            "color": "#00FF00",
+            "highlighted": false,
+            "id": "0xMedium07GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+            "label": "0xMedium...GGGG",
+            "size": 11.560343467589254,
+            "suspicion_score": 0.07736477750912497
+        }
+    ]
+}

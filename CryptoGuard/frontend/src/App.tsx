@@ -9,6 +9,7 @@ import Prediction from './pages/Prediction';
 import Visualization from './pages/Visualization';
 import Reports from './pages/Reports';
 import Wallet from './pages/Wallet';
+import LiveSimulation from './pages/LiveSimulation';
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
                 <Route path="/visualization" element={<Visualization />} />
                 <Route path="/reports" element={<Reports />} />
                 <Route path="/wallet" element={<Wallet />} />
+                <Route path="/live" element={<LiveSimulation />} />
               </Routes>
             </div>
           </main>

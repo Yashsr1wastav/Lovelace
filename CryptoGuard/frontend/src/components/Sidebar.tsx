@@ -12,12 +12,14 @@ import {
   HelpCircle,
   Wallet,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Activity
 } from 'lucide-react';
 import blockchainService from '../services/blockchain';
 
 const navItems = [
   { path: '/', icon: LayoutDashboard, label: 'Dashboard', badge: null },
+  { path: '/live', icon: Activity, label: 'Live Monitoring', badge: 'LIVE' },
   { path: '/wallet', icon: Wallet, label: 'Wallet', badge: 'NEW' },
   { path: '/detection', icon: Search, label: 'Detection', badge: null },
   { path: '/prediction', icon: Target, label: 'Prediction', badge: null },

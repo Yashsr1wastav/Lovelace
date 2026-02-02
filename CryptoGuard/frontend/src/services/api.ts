@@ -214,4 +214,96 @@ export const downloadReport = () => {
   window.open(`${API_BASE_URL}/report/download`, '_blank');
 };
 
+// Simulation Endpoints
+export interface SimulationStats {
+  total_transactions: number;
+  normal_transactions: number;
+  suspicious_transactions: number;
+  active_chains: number;
+  completed_chains: number;
+  total_laundered: number;
+}
+
+export interface LiveTransaction {
+  tx_id: string;
+  from: string;
+  to: string;
+  amount: number;
+  timestamp: string;
+  tx_type: 'normal' | 'fan_out' | 'layering' | 'fan_in';
+  hop_number: number;
+  chain_id: string;
+  is_suspicious: boolean;
+}
+
+export interface SimulationWalletScore {
+  address: string;
+  overall_score: number;
+  fan_out_score: number;
+  fan_in_score: number;
+  suspicious_ratio: number;
+  risk_level: 'HIGH' | 'MEDIUM' | 'LOW';
+  risk_factors: string[];
+  tx_count: number;
+  in_active_chain: boolean;
+}
+
+export interface LaunderingPattern {
+  type: string;
+  chain_id: string;
+  stage: string;
+  source: string;
+  destination: string;
+  amount: number;
+  mule_count: number;
+  tx_count: number;
+  risk_score: number;
+  status: string;
+}
+
+export interface SimulationAlert {
+  type: string;
+  title: string;
+  message: string;
+  chain_id: string;
+  timestamp: string;
+}
+
+export const startSimulation = (params?: {
+  reset?: boolean;
+  min_interval?: number;
+  max_interval?: number;
+  laundering_probability?: number;
+  max_fan_out?: number;
+  max_layers?: number;
+}) => api.post<{ success: boolean; message: string; status: string }>('/simulation/start', params || {});
+
+export const stopSimulation = () => 
+  api.post<{ success: boolean; message: string; status: string; stats: SimulationStats }>('/simulation/stop');
+
+export const getSimulationStatus = () =>
+  api.get<{ running: boolean; stats: SimulationStats }>('/simulation/status');
+
+export const getLiveTransactions = (limit: number = 50, since?: string) =>
+  api.get<{ transactions: LiveTransaction[]; total: number }>('/simulation/transactions', {
+    params: { limit, since }
+  });
+
+export const getSimulationGraph = () =>
+  api.get<{ nodes: any[]; edges: any[]; total_nodes: number; total_edges: number }>('/simulation/graph');
+
+export const getSimulationWalletScores = (limit: number = 100, minScore: number = 0) =>
+  api.get<{ wallets: SimulationWalletScore[]; total: number }>('/simulation/wallet-scores', {
+    params: { limit, min_score: minScore }
+  });
+
+export const getSimulationPatterns = () =>
+  api.get<{ patterns: LaunderingPattern[]; active: number; completed: number }>('/simulation/patterns');
+
+export const getSimulationAlerts = () =>
+  api.get<{ alerts: SimulationAlert[] }>('/simulation/alerts');
+
+export const resetSimulation = () =>
+  api.post<{ success: boolean; message: string }>('/simulation/reset');
+
 export default api;

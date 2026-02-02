@@ -20,6 +20,7 @@ from detection.smurfing import SmurfingDetector
 from detection.risk_scorer import RiskScorer
 from utils.data_loader import BlockchainDataLoader
 from utils.graph_builder import GraphBuilder
+from simulation.transaction_generator import TransactionSimulator
 
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:3000", "http://127.0.0.1:3000"])
@@ -35,7 +36,8 @@ state = {
     'graph_data': None,
     'training_history': None,
     'patterns': None,
-    'wallet_scores': None
+    'wallet_scores': None,
+    'simulator': None  # Live transaction simulator
 }
 
 # Data directory - go up two levels from backend to find CSV files (backend -> CryptoGuard -> New folder)
@@ -46,7 +48,7 @@ def auto_load_data():
     """Automatically load data on server startup"""
     global state
     try:
-        print("📊 Auto-loading blockchain data...")
+        print("[*] Auto-loading blockchain data...")
         print(f"   Data directory: {DATA_DIR}")
         
         # Check if CSV files exist
@@ -54,7 +56,7 @@ def auto_load_data():
         for f in csv_files:
             path = os.path.join(DATA_DIR, f)
             exists = os.path.exists(path)
-            print(f"   {f}: {'✓ Found' if exists else '✗ Not found'}")
+            print(f"   {f}: {'[OK]' if exists else '[MISSING]'}")
         
         # Initialize data loader - look in parent directory for CSV files
         loader = BlockchainDataLoader(DATA_DIR)
@@ -81,7 +83,7 @@ def auto_load_data():
         detector.graph = graph_builder.graph
         
         # Run initial pattern detection
-        print("🔍 Running initial pattern detection...")
+        print("[*] Running initial pattern detection...")
         results = detector.detect_all_patterns()
         wallet_scores = detector.calculate_wallet_suspicion_scores()
         
@@ -94,13 +96,13 @@ def auto_load_data():
         state['wallet_scores'] = wallet_scores
         
         stats = loader.get_statistics()
-        print(f"✅ Data loaded: {stats.get('num_transactions', 0)} transactions, {stats.get('num_wallets', 0)} wallets")
-        print(f"✅ Patterns detected: {len(detector.detected_patterns)}")
+        print(f"[+] Data loaded: {stats.get('num_transactions', 0)} transactions, {stats.get('num_wallets', 0)} wallets")
+        print(f"[+] Patterns detected: {len(detector.detected_patterns)}")
         return True
         
     except Exception as e:
         import traceback
-        print(f"⚠️ Auto-load failed: {e}")
+        print(f"[!] Auto-load failed: {e}")
         traceback.print_exc()
         print("   Data can be loaded manually via /api/data/load")
         return False
@@ -663,15 +665,241 @@ def get_high_risk_wallets():
     })
 
 
+# ==================== LIVE SIMULATION ENDPOINTS ====================
+
+@app.route('/api/simulation/start', methods=['POST'])
+def start_simulation():
+    """Start the live transaction simulation"""
+    try:
+        params = request.json or {}
+        
+        # Create new simulator if needed
+        if state['simulator'] is None:
+            state['simulator'] = TransactionSimulator(
+                transaction_interval=(
+                    params.get('min_interval', 1.0),
+                    params.get('max_interval', 2.0)
+                ),
+                laundering_probability=params.get('laundering_probability', 0.3),
+                peeling_rate=params.get('peeling_rate', 0.02),
+                max_fan_out=params.get('max_fan_out', 8),
+                max_layers=params.get('max_layers', 4)
+            )
+        
+        simulator = state['simulator']
+        
+        if simulator.running:
+            return jsonify({
+                'success': True,
+                'message': 'Simulation already running',
+                'status': 'running'
+            })
+        
+        # Reset and start
+        if params.get('reset', True):
+            simulator.reset()
+        
+        simulator.start()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Simulation started',
+            'status': 'running',
+            'config': {
+                'transaction_interval': simulator.transaction_interval,
+                'laundering_probability': simulator.laundering_probability,
+                'max_fan_out': simulator.max_fan_out,
+                'max_layers': simulator.max_layers
+            }
+        })
+        
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
+@app.route('/api/simulation/stop', methods=['POST'])
+def stop_simulation():
+    """Stop the live transaction simulation"""
+    try:
+        if state['simulator'] is None:
+            return jsonify({
+                'success': True,
+                'message': 'No simulation running',
+                'status': 'stopped'
+            })
+        
+        state['simulator'].stop()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Simulation stopped',
+            'status': 'stopped',
+            'stats': state['simulator'].stats
+        })
+        
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
+@app.route('/api/simulation/status', methods=['GET'])
+def simulation_status():
+    """Get simulation status"""
+    if state['simulator'] is None:
+        return jsonify({
+            'running': False,
+            'stats': {
+                'total_transactions': 0,
+                'normal_transactions': 0,
+                'suspicious_transactions': 0,
+                'active_chains': 0,
+                'completed_chains': 0,
+                'total_laundered': 0.0
+            }
+        })
+    
+    return jsonify({
+        'running': state['simulator'].running,
+        'stats': state['simulator'].stats
+    })
+
+
+@app.route('/api/simulation/transactions', methods=['GET'])
+def get_live_transactions():
+    """Get recent live transactions"""
+    if state['simulator'] is None:
+        return jsonify({'transactions': [], 'total': 0})
+    
+    limit = request.args.get('limit', 50, type=int)
+    since_tx_id = request.args.get('since', None)
+    
+    transactions = state['simulator'].get_recent_transactions(limit=limit * 2)
+    
+    # If 'since' is provided, filter to only new transactions
+    if since_tx_id:
+        found_idx = -1
+        for i, tx in enumerate(transactions):
+            if tx['tx_id'] == since_tx_id:
+                found_idx = i
+                break
+        if found_idx >= 0:
+            transactions = transactions[found_idx + 1:]
+    
+    return jsonify({
+        'transactions': transactions[-limit:],
+        'total': state['simulator'].stats['total_transactions']
+    })
+
+
+@app.route('/api/simulation/graph', methods=['GET'])
+def get_simulation_graph():
+    """Get current simulation graph data for visualization"""
+    if state['simulator'] is None:
+        return jsonify({
+            'nodes': [],
+            'edges': [],
+            'total_nodes': 0,
+            'total_edges': 0
+        })
+    
+    graph_data = state['simulator'].get_graph_data()
+    
+    return jsonify({
+        'nodes': graph_data['nodes'],
+        'edges': graph_data['edges'],
+        'total_nodes': len(graph_data['nodes']),
+        'total_edges': len(graph_data['edges'])
+    })
+
+
+@app.route('/api/simulation/wallet-scores', methods=['GET'])
+def get_simulation_wallet_scores():
+    """Get wallet risk scores from simulation"""
+    if state['simulator'] is None:
+        return jsonify({'wallets': [], 'total': 0})
+    
+    limit = request.args.get('limit', 100, type=int)
+    min_score = request.args.get('min_score', 0, type=float)
+    
+    scores = state['simulator'].get_wallet_risk_scores()
+    
+    # Filter by minimum score
+    if min_score > 0:
+        scores = [s for s in scores if s['overall_score'] >= min_score]
+    
+    return jsonify({
+        'wallets': scores[:limit],
+        'total': len(scores)
+    })
+
+
+@app.route('/api/simulation/patterns', methods=['GET'])
+def get_simulation_patterns():
+    """Get detected laundering patterns from simulation"""
+    if state['simulator'] is None:
+        return jsonify({'patterns': [], 'active': 0, 'completed': 0})
+    
+    patterns = state['simulator'].get_detected_patterns()
+    active = len([p for p in patterns if p['status'] == 'in_progress'])
+    completed = len([p for p in patterns if p['status'] == 'complete'])
+    
+    return jsonify({
+        'patterns': patterns,
+        'active': active,
+        'completed': completed
+    })
+
+
+@app.route('/api/simulation/alerts', methods=['GET'])
+def get_simulation_alerts():
+    """Get current alerts from simulation"""
+    if state['simulator'] is None:
+        return jsonify({'alerts': []})
+    
+    return jsonify({
+        'alerts': state['simulator'].get_alerts()
+    })
+
+
+@app.route('/api/simulation/reset', methods=['POST'])
+def reset_simulation():
+    """Reset the simulation"""
+    try:
+        if state['simulator'] is not None:
+            state['simulator'].reset()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Simulation reset'
+        })
+        
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
 # ==================== MAIN ====================
 
 if __name__ == '__main__':
-    print("🚀 CryptoGuard AML Detection API")
-    print("================================")
+    import sys
+    import io
+    
+    # Fix Unicode output on Windows
+    if sys.platform == 'win32':
+        try:
+            sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+            sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+        except:
+            pass
+    
+    print("[*] CryptoGuard AML Detection API", flush=True)
+    print("================================", flush=True)
     
     # Auto-load data on startup
     auto_load_data()
     
-    print("\nServer starting on http://localhost:5000")
-    print("API Documentation: http://localhost:5000/api/health")
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    print("\n[*] Server starting on http://localhost:5000", flush=True)
+    print("[*] API Documentation: http://localhost:5000/api/health", flush=True)
+    print("[*] Live Simulation: Navigate to /live in the frontend", flush=True)
+    
+    # Use waitress for production-ready serving on Windows
+    from waitress import serve
+    serve(app, host='0.0.0.0', port=5000, threads=4)
